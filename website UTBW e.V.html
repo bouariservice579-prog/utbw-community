@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>UTBW e.V. – Union des Togolais de Baden-Württemberg</title>
+<meta name="description" content="UTBW e.V. – Union des Togolais de Baden-Württemberg. Communauté, culture et solidarité à Ravensburg."/>
+<meta name="keywords" content="UTBW, Togolais, Baden-Württemberg, Ravensburg, association, Togo, football"/>
+<meta property="og:title" content="UTBW e.V. – Union des Togolais de BW"/>
+<meta property="og:description" content="Site officiel de l'Union des Togolais de Baden-Württemberg e.V."/>
+<meta property="og:type" content="website"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{
+  --togo-green:#006a4e;
+  --togo-yellow:#ffce00;
+  --togo-red:#d21034;
+  --blue-ink:#0b1f4b;
+  --blue-mid:#1a3a8f;
+  --blue-accent:#2563eb;
+  --gold:#c9a84c;
+  --gold-pale:#fdf3d0;
+  --off:#f7f9ff;
+  --white:#fff;
+  --text:#0f172a;
+  --muted:#64748b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif}
+.lang-de{display:none}
+html[data-lang="de"] .lang-fr{display:none}
+html[data-lang="de"] .lang-de{display:block}
+html[data-lang="de"] span.lang-de{display:inline}
+
+/* === NAVBAR === */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:200;transition:all .3s}
+#navbar.scrolled{background:rgba(11,31,75,.97);box-shadow:0 2px 32px rgba(0,0,0,.22);backdrop-filter:blur(10px)}
+.nav-a{font-size:.8rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.82);text-decoration:none;padding:4px 0;position:relative;transition:color .2s}
+.nav-a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .25s;transform-origin:left}
+.nav-a:hover,.nav-a.active{color:var(--gold)}
+.nav-a:hover::after,.nav-a.active::after{transform:scaleX(1)}
+.btn-gold{display:inline-block;padding:10px 26px;border-radius:50px;font-weight:600;font-size:.88rem;background:var(--gold);color:var(--blue-ink);transition:all .25s;cursor:pointer;border:none}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,.4)}
+.btn-blue{display:inline-block;padding:10px 26px;border-radius:50px;font-weight:600;font-size:.88rem;background:var(--blue-ink);color:#fff;transition:all .25s;cursor:pointer;border:2px solid var(--blue-ink)}
+.btn-blue:hover{background:transparent;color:var(--blue-ink)}
+
+/* Language toggle */
+.lang-toggle{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.12);border-radius:24px;padding:3px;cursor:pointer}
+.lang-opt{padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.7);transition:all .2s;user-select:none}
+.lang-opt.active{background:var(--gold);color:var(--blue-ink)}
+
+/* === TOGO FLAG STRIPE === */
+.flag-stripe{height:6px;background:linear-gradient(to right,var(--togo-green) 20%,var(--togo-yellow) 20% 40%,var(--togo-red) 40% 60%,var(--togo-yellow) 60% 80%,var(--togo-green) 80%)}
+
+/* === HERO === */
+#hero{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;background:linear-gradient(140deg,#060f2e 0%,#0b1f4b 50%,#1a3a8f 100%)}
+.hero-geo{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero-geo::before{content:'';position:absolute;width:800px;height:800px;border-radius:50%;border:1px solid rgba(201,168,76,.12);top:-200px;right:-200px}
+.hero-geo::after{content:'';position:absolute;width:500px;height:500px;border-radius:50%;border:1px solid rgba(201,168,76,.08);bottom:-100px;left:-100px}
+.kente{position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='20' height='20' fill='%23c9a84c'/%3E%3Crect x='20' y='20' width='20' height='20' fill='%23c9a84c'/%3E%3Crect x='20' y='0' width='20' height='20' fill='%23fff'/%3E%3Crect x='0' y='20' width='20' height='20' fill='%23fff'/%3E%3C/svg%3E")}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);border-radius:50px;padding:6px 16px;font-size:.78rem;color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+.hero-title{font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.05;color:#fff;margin-bottom:20px}
+.hero-title span{color:var(--gold)}
+.hero-sub{color:rgba(255,255,255,.7);font-size:1.1rem;line-height:1.7;max-width:520px;margin-bottom:36px}
+.stat-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px;text-align:center;backdrop-filter:blur(4px)}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--gold)}
+.stat-label{font-size:.75rem;color:rgba(255,255,255,.6);margin-top:2px}
+
+/* === SECTIONS === */
+.section{padding:96px 0}
+.section-alt{background:var(--off)}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.sec-tag{display:inline-block;padding:4px 14px;border-radius:50px;background:var(--gold-pale);color:var(--blue-ink);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.sec-title{font-size:clamp(2rem,4vw,3rem);color:var(--blue-ink);line-height:1.1;margin-bottom:16px}
+.sec-title mark{background:none;color:var(--gold)}
+.sec-sub{color:var(--muted);line-height:1.8;max-width:580px}
+
+/* === CARDS === */
+.card{background:#fff;border-radius:20px;box-shadow:0 4px 28px rgba(11,31,75,.07);transition:all .3s;overflow:hidden}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 48px rgba(11,31,75,.13)}
+.card-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:16px;flex-shrink:0}
+
+/* === BUREAU CARDS === */
+.bureau-card{background:#fff;border-radius:20px;box-shadow:0 4px 24px rgba(11,31,75,.08);padding:28px;text-align:center;transition:all .3s;border-top:4px solid transparent}
+.bureau-card:hover{transform:translateY(-6px);border-top-color:var(--gold)}
+.bureau-avatar{width:80px;height:80px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:2rem;background:linear-gradient(135deg,var(--blue-ink),var(--blue-mid));color:#fff;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.8rem}
+
+/* === GALLERY === */
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:768px){.gal-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.gal-grid{grid-template-columns:1fr}}
+.gal-item{aspect-ratio:4/3;border-radius:14px;overflow:hidden;cursor:pointer;position:relative;background:#e0eaff}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gal-item:hover img{transform:scale(1.07)}
+.gal-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;transition:transform .4s}
+.gal-item:hover .gal-placeholder{transform:scale(1.07)}
+.gal-cap{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,31,75,.8) 0%,transparent 60%);display:flex;align-items:flex-end;padding:14px;color:#fff;font-size:.82rem;font-weight:500;opacity:0;transition:opacity .3s}
+.gal-item:hover .gal-cap{opacity:1}
+
+/* === LIGHTBOX === */
+#lb{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;flex-direction:column}
+#lb.on{display:flex}
+#lb-close{position:absolute;top:20px;right:28px;color:#fff;font-size:2.4rem;cursor:pointer;line-height:1;opacity:.8;transition:opacity .2s}
+#lb-close:hover{opacity:1}
+#lb-img{max-width:88vw;max-height:80vh;border-radius:10px}
+
+/* === FORM === */
+.finput{width:100%;border:2px solid #e2e8f0;border-radius:12px;padding:13px 16px;font-family:'Outfit',sans-serif;font-size:.95rem;transition:border-color .2s,box-shadow .2s;background:#fff}
+.finput:focus{outline:none;border-color:var(--blue-accent);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.flabel{font-size:.85rem;font-weight:600;color:#374151;margin-bottom:6px;display:block}
+
+/* === EVENTS CALENDAR === */
+.event-item{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:14px;background:#fff;box-shadow:0 2px 12px rgba(11,31,75,.06);margin-bottom:12px;transition:all .3s}
+.event-item:hover{transform:translateX(4px);box-shadow:0 6px 24px rgba(11,31,75,.1)}
+.event-date{min-width:56px;height:60px;border-radius:12px;background:var(--blue-ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.event-day{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;line-height:1}
+.event-month{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+
+/* === WHATSAPP === */
+#wa{position:fixed;bottom:28px;right:28px;z-index:190;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;box-shadow:0 4px 24px rgba(37,211,102,.5);animation:wa-bounce 2.5s ease-in-out infinite;transition:transform .2s}
+#wa:hover{transform:scale(1.12);animation:none}
+@keyframes wa-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* === BACK TO TOP === */
+#top{position:fixed;bottom:100px;right:28px;z-index:188;width:46px;height:46px;border-radius:50%;background:var(--blue-ink);color:#fff;border:none;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,.2);transition:all .2s}
+#top.on{display:flex}
+#top:hover{transform:translateY(-3px)}
+
+/* === TICKER === */
+.ticker-wrap{overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-block;animation:tick 35s linear infinite}
+@keyframes tick{0%{transform:translateX(100vw)}100%{transform:translateX(-100%)}}
+
+/* === FADE IN === */
+.fi{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.fi.vis{opacity:1;transform:none}
+.fi-delay-1{transition-delay:.1s}
+.fi-delay-2{transition-delay:.2s}
+.fi-delay-3{transition-delay:.3s}
+
+/* === MOBILE NAV === */
+#mob{display:none;background:var(--blue-ink);padding:8px 0 16px}
+#mob.open{display:block}
+#mob a{display:block;padding:13px 24px;color:rgba(255,255,255,.85);text-decoration:none;font-size:.95rem;font-weight:500;border-bottom:1px solid rgba(255,255,255,.05);transition:all .2s}
+#mob a:hover{background:rgba(201,168,76,.1);color:var(--gold)}
+
+/* === ACCORDION === */
+.acc-item{border-bottom:1px solid #e5e7eb}
+.acc-btn{width:100%;text-align:left;padding:18px 0;font-weight:600;font-size:1rem;color:var(--blue-ink);background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:'Outfit',sans-serif}
+.acc-icon{transition:transform .3s;font-size:1.2rem;color:var(--gold)}
+.acc-btn.open .acc-icon{transform:rotate(45deg)}
+.acc-body{display:none;padding-bottom:16px;color:var(--muted);line-height:1.8;font-size:.95rem}
+.acc-body.open{display:block}
+
+/* === ADMIN PANEL === */
+#admin-panel{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.6);overflow-y:auto}
+#admin-panel.on{display:flex;align-items:flex-start;justify-content:center;padding:40px 16px}
+.admin-box{background:#fff;border-radius:24px;width:100%;max-width:860px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.3)}
+.admin-header{background:var(--blue-ink);color:#fff;padding:24px 32px;display:flex;align-items:center;justify-content:space-between}
+.admin-nav{display:flex;gap:4px;background:#f1f5f9;padding:8px;border-radius:12px;flex-wrap:wrap}
+.admin-tab{padding:8px 16px;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;border:none;background:none;color:var(--muted);transition:all .2s}
+.admin-tab.active{background:#fff;color:var(--blue-ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.admin-content{padding:32px}
+.admin-section{display:none}
+.admin-section.active{display:block}
+.admin-save{background:var(--togo-green);color:#fff;border:none;padding:12px 28px;border-radius:10px;font-weight:600;font-size:.9rem;cursor:pointer;transition:all .2s}
+.admin-save:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,106,78,.3)}
+
+/* === FOOTER === */
+footer{background:var(--blue-ink);color:rgba(255,255,255,.75)}
+footer h4{font-family:'Outfit',sans-serif;font-weight:700;color:#fff;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+footer a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.88rem;transition:color .2s}
+footer a:hover{color:var(--gold)}
+
+/* === RESPONSIVE === */
+@media(max-width:1024px){.nav-desktop{display:none!important}}
+@media(min-width:1025px){#burger,#mob{display:none!important}}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#f1f5f9}
+::-webkit-scrollbar-thumb{background:var(--blue-mid);border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<nav id="navbar" class="w-full">
+  <div class="container flex items-center justify-between py-4 gap-4">
+    <!-- Logo -->
+    <a href="#hero" class="flex items-center gap-3 flex-shrink-0">
+      <div class="w-11 h-11 rounded-full border-2 flex items-center justify-center flex-shrink-0" style="border-color:var(--gold);background:rgba(255,255,255,.08)">
+        <svg viewBox="0 0 44 44" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="22" fill="#0b1f4b"/>
+          <text x="22" y="19" text-anchor="middle" fill="#c9a84c" font-size="8" font-weight="bold" font-family="serif">UTBW</text>
+          <text x="22" y="28" text-anchor="middle" fill="white" font-size="5" font-family="sans-serif">e.V.</text>
+          <circle cx="22" cy="22" r="19" fill="none" stroke="#c9a84c" stroke-width="1" stroke-dasharray="3 2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="font-bold text-white text-base" style="font-family:'Cormorant Garamond',serif;line-height:1.1">UTBW e.V.</div>
+        <div class="text-xs hidden sm:block" style="color:var(--gold);opacity:.85">Union des Togolais de BW</div>
+      </div>
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="nav-desktop flex items-center gap-5">
+      <a href="#accueil" class="nav-a" data-fr="Accueil" data-de="Startseite">Accueil</a>
+      <a href="#apropos" class="nav-a" data-fr="À propos" data-de="Über uns">À propos</a>
+      <a href="#activites" class="nav-a" data-fr="Activités" data-de="Aktivitäten">Activités</a>
+      <a href="#football" class="nav-a" data-fr="Football" data-de="Fußball">Football</a>
+      <a href="#galerie" class="nav-a" data-fr="Galerie" data-de="Galerie">Galerie</a>
+      <a href="#evenements" class="nav-a" data-fr="Événements" data-de="Veranstaltungen">Événements</a>
+      <a href="#adhesion" class="nav-a" data-fr="Adhésion" data-de="Mitgliedschaft">Adhésion</a>
+      <a href="#contact" class="nav-a" data-fr="Contact" data-de="Kontakt">Contact</a>
+    </div>
+
+    <!-- Right controls -->
+    <div class="flex items-center gap-3">
+      <!-- Language -->
+      <div class="lang-toggle" onclick="toggleLang()">
+        <span class="lang-opt active" id="opt-fr">FR</span>
+        <span class="lang-opt" id="opt-de">DE</span>
+      </div>
+      <!-- Admin -->
+      <button onclick="openAdmin()" class="btn-gold hidden sm:inline-block" style="padding:8px 16px;font-size:.78rem">⚙️ Admin</button>
+      <!-- Burger -->
+      <button id="burger" onclick="toggleMob()" class="text-white p-2" aria-label="Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mob">
+    <a href="#accueil" onclick="closeMob()">🏠 <span class="lang-fr">Accueil</span><span class="lang-de">Startseite</span></a>
+    <a href="#apropos" onclick="closeMob()">👥 <span class="lang-fr">À propos</span><span class="lang-de">Über uns</span></a>
+    <a href="#bureau" onclick="closeMob()">🏛️ <span class="lang-fr">Bureau</span><span class="lang-de">Vorstand</span></a>
+    <a href="#activites" onclick="closeMob()">🎭 <span class="lang-fr">Activités</span><span class="lang-de">Aktivitäten</span></a>
+    <a href="#football" onclick="closeMob()">⚽ Football</a>
+    <a href="#galerie" onclick="closeMob()">📸 <span class="lang-fr">Galerie</span><span class="lang-de">Galerie</span></a>
+    <a href="#evenements" onclick="closeMob()">📅 <span class="lang-fr">Événements</span><span class="lang-de">Veranstaltungen</span></a>
+    <a href="#adhesion" onclick="closeMob()">📋 <span class="lang-fr">Adhésion</span><span class="lang-de">Mitgliedschaft</span></a>
+    <a href="#contact" onclick="closeMob()">✉️ Contact</a>
+    <a href="#" onclick="closeMob();openAdmin()">⚙️ Admin</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════ TICKER ═══════════════════ -->
+<div style="background:var(--blue-ink);padding:8px 0;margin-top:0" class="relative z-10">
+  <div class="ticker-wrap">
+    <span class="ticker-inner text-sm" style="color:var(--gold)">
+      🇹🇬 
+      <span class="lang-fr">Réunion mensuelle : dernier dimanche du mois &nbsp;|&nbsp; ⚽ Entraînement football : chaque samedi 16h–18h &nbsp;|&nbsp; 🎉 Fête Nationale du Togo : 27 avril &nbsp;|&nbsp; 📋 Adhésion : 50€ · Cotisation mensuelle : 10€ &nbsp;|&nbsp; 📧 kontakt.utbw-ev@hotmail.com &nbsp;|&nbsp;</span>
+      <span class="lang-de">Monatliches Treffen: letzter Sonntag des Monats &nbsp;|&nbsp; ⚽ Fußballtraining: jeden Samstag 16–18 Uhr &nbsp;|&nbsp; 🎉 Togos Nationalfeiertag: 27. April &nbsp;|&nbsp; 📋 Beitritt: 50€ · Monatsbeitrag: 10€ &nbsp;|&nbsp;</span>
+    </span>
+  </div>
+</div>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section id="accueil" style="min-height:100vh;position:relative;overflow:hidden;background:linear-gradient(140deg,#060f2e 0%,#0b1f4b 55%,#1a3a8f 100%);display:flex;align-items:center">
+  <div class="kente"></div>
+  <div class="hero-geo"></div>
+  <!-- Animated circles -->
+  <div style="position:absolute;width:700px;height:700px;border-radius:50%;border:1px solid rgba(201,168,76,.1);top:-200px;right:-180px;animation:spin 30s linear infinite"></div>
+  <div style="position:absolute;width:450px;height:450px;border-radius:50%;border:1px solid rgba(255,255,255,.05);bottom:-120px;left:-80px;animation:spin 20s linear infinite reverse"></div>
+  <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+
+  <div class="container relative z-10 pt-28 pb-20">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="fi">
+        <div class="hero-badge">🇹🇬 <span class="lang-fr">Ravensburg, Baden-Württemberg</span><span class="lang-de">Ravensburg, Baden-Württemberg</span></div>
+        <h1 class="hero-title">
+          <span class="lang-fr">Union des<br/><mark style="background:none;color:var(--gold)">Togolais</mark> de<br/>Baden-Württemberg</span>
+          <span class="lang-de">Vereinigung der<br/><mark style="background:none;color:var(--gold)">Togoer</mark> in<br/>Baden-Württemberg</span>
+        </h1>
+        <p class="hero-sub">
+          <span class="lang-fr">UTBW e.V. — Communauté, culture et solidarité. Nous rassemblons les Togolais et amis du Togo au cœur de l'Allemagne du Sud.</span>
+          <span class="lang-de">UTBW e.V. — Gemeinschaft, Kultur und Solidarität. Wir verbinden Togoer und Freunde Togos im Herzen Süddeutschlands.</span>
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#adhesion" class="btn-gold"><span class="lang-fr">Devenir membre</span><span class="lang-de">Mitglied werden</span></a>
+          <a href="#apropos" style="display:inline-block;padding:10px 26px;border-radius:50px;font-weight:600;font-size:.88rem;border:2px solid rgba(255,255,255,.35);color:#fff;transition:all .25s" onmouseover="this.style.borderColor='#fff'" onmouseout="this.style.borderColor='rgba(255,255,255,.35)'">
+            <span class="lang-fr">Découvrir →</span><span class="lang-de">Entdecken →</span>
+          </a>
+        </div>
+        <!-- VR number -->
+        <div class="mt-8 inline-flex items-center gap-3 text-xs" style="color:rgba(255,255,255,.45)">
+          <div style="width:32px;height:1px;background:rgba(255,255,255,.2)"></div>
+          VR 550791 · <span class="lang-fr">Vereinigung nach Art. 9 GG</span><span class="lang-de">Vereinigung nach Art. 9 GG</span>
+        </div>
+      </div>
+      <!-- Stats -->
+      <div class="grid grid-cols-2 gap-4 fi fi-delay-2">
+        <div class="stat-card"><div class="stat-num">50€</div><div class="stat-label"><span class="lang-fr">Adhésion unique</span><span class="lang-de">Einmalige Aufnahme</span></div></div>
+        <div class="stat-card"><div class="stat-num">10€</div><div class="stat-label"><span class="lang-fr">Cotisation / mois</span><span class="lang-de">Beitrag / Monat</span></div></div>
+        <div class="stat-card"><div class="stat-num">⚽</div><div class="stat-label"><span class="lang-fr">Football chaque samedi</span><span class="lang-de">Fußball jeden Samstag</span></div></div>
+        <div class="stat-card"><div class="stat-num">🇹🇬</div><div class="stat-label"><span class="lang-fr">Communauté togolaise</span><span class="lang-de">Togoische Gemeinschaft</span></div></div>
+        <div class="stat-card col-span-2">
+          <div class="stat-num" style="font-size:1.2rem">📅</div>
+          <div class="stat-label" style="font-size:.8rem;margin-top:4px">
+            <span class="lang-fr">Réunion mensuelle — dernier dimanche du mois</span>
+            <span class="lang-de">Monatstreffen — letzter Sonntag des Monats</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Scroll hint -->
+  <div style="position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.35);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase">
+    <span>scroll</span>
+    <div style="width:1px;height:40px;background:rgba(255,255,255,.15);position:relative;overflow:hidden"><div style="position:absolute;top:0;left:0;width:100%;height:50%;background:var(--gold);animation:scrollpulse 1.8s ease-in-out infinite"></div></div>
+  </div>
+  <style>@keyframes scrollpulse{0%{top:-50%}100%{top:130%}}</style>
+</section>
+<div class="flag-stripe"></div>
+
+<!-- ═══════════════════ À PROPOS ═══════════════════ -->
+<section id="apropos" class="section bg-white">
+  <div class="container">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div class="fi">
+        <span class="sec-tag lang-fr">Notre association</span>
+        <span class="sec-tag lang-de">Unsere Vereinigung</span>
+        <h2 class="sec-title">
+          <span class="lang-fr">À propos de <mark>l'UTBW e.V.</mark></span>
+          <span class="lang-de">Über <mark>UTBW e.V.</mark></span>
+        </h2>
+        <p class="sec-sub mb-6">
+          <span class="lang-fr">L'<strong>Union des Togolais de Baden-Württemberg e.V.</strong> est une association enregistrée (eingetragener Verein) dont le siège est à Ravensburg. Elle est fondée sur l'Article 9 de la Loi Fondamentale de la République Fédérale d'Allemagne (VR 550791).</span>
+          <span class="lang-de">Die <strong>Union der Togoer in Baden-Württemberg e.V.</strong> ist ein eingetragener Verein mit Sitz in Ravensburg, gegründet nach Artikel 9 des Grundgesetzes der Bundesrepublik Deutschland (VR 550791).</span>
+        </p>
+        <p class="sec-sub mb-8">
+          <span class="lang-fr">Notre mission : rassembler la communauté togolaise, promouvoir la culture du Togo, favoriser l'intégration et la solidarité, et maintenir des liens forts avec notre pays d'origine.</span>
+          <span class="lang-de">Unsere Mission: die togoische Gemeinschaft zusammenzubringen, die Kultur Togos zu fördern, Integration und Solidarität zu unterstützen und starke Verbindungen mit unserem Heimatland aufrechtzuerhalten.</span>
+        </p>
+        <!-- Legal info box -->
+        <div class="p-5 rounded-2xl" style="background:var(--off);border-left:4px solid var(--gold)">
+          <div class="text-sm font-semibold mb-3" style="color:var(--blue-ink)">📋 <span class="lang-fr">Informations légales</span><span class="lang-de">Rechtliche Informationen</span></div>
+          <div class="grid grid-cols-2 gap-2 text-xs" style="color:var(--muted)">
+            <div><strong style="color:var(--blue-ink)">VR:</strong> 550791</div>
+            <div><strong style="color:var(--blue-ink)">Status:</strong> e.V.</div>
+            <div class="col-span-2"><strong style="color:var(--blue-ink)">Art. 9 GG</strong> – Vereinigungsfreiheit</div>
+            <div class="col-span-2"><strong style="color:var(--blue-ink)">📍</strong> Mühlbruckstraße 16, 88212 Ravensburg</div>
+          </div>
+        </div>
+      </div>
+      <!-- Mission cards -->
+      <div class="grid grid-cols-2 gap-4 fi fi-delay-1">
+        <div class="card p-6">
+          <div class="card-icon" style="background:#eff6ff">🤝</div>
+          <div class="font-semibold mb-2" style="color:var(--blue-ink)"><span class="lang-fr">Solidarité</span><span class="lang-de">Solidarität</span></div>
+          <div class="text-sm" style="color:var(--muted)"><span class="lang-fr">Entraide et soutien entre membres</span><span class="lang-de">Gegenseitige Hilfe unter Mitgliedern</span></div>
+        </div>
+        <div class="card p-6">
+          <div class="card-icon" style="background:#fefce8">🎭</div>
+          <div class="font-semibold mb-2" style="color:var(--blue-ink)"><span class="lang-fr">Culture</span><span class="lang-de">Kultur</span></div>
+          <div class="text-sm" style="color:var(--muted)"><span class="lang-fr">Promotion des traditions togolaises</span><span class="lang-de">Förderung togoischer Traditionen</span></div>
+        </div>
+        <div class="card p-6">
+          <div class="card-icon" style="background:#f0fdf4">🌍</div>
+          <div class="font-semibold mb-2" style="color:var(--blue-ink)"><span class="lang-fr">Intégration</span><span class="lang-de">Integration</span></div>
+          <div class="text-sm" style="color:var(--muted)"><span class="lang-fr">Faciliter l'intégration en Allemagne</span><span class="lang-de">Integration in Deutschland erleichtern</span></div>
+        </div>
+        <div class="card p-6">
+          <div class="card-icon" style="background:#fdf4ff">⚽</div>
+          <div class="font-semibold mb-2" style="color:var(--blue-ink)"><span class="lang-fr">Sport</span><span class="lang-de">Sport</span></div>
+          <div class="text-sm" style="color:var(--muted)"><span class="lang-fr">Football et activités sportives</span><span class="lang-de">Fußball und sportliche Aktivitäten</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ BUREAU ═══════════════════ -->
+<section id="bureau" class="section section-alt">
+  <div class="container">
+    <div class="text-center mb-14 fi">
+      <span class="sec-tag lang-fr">Notre équipe dirigeante</span>
+      <span class="sec-tag lang-de">Unser Vorstand</span>
+      <h2 class="sec-title"><span class="lang-fr"><mark>Bureau</mark> Exécutif</span><span class="lang-de">Geschäftsführender <mark>Vorstand</mark></span></h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+      <!-- Président -->
+      <div class="bureau-card fi" style="border-top-color:var(--gold)">
+        <div class="bureau-avatar">GE</div>
+        <div class="font-bold text-lg mb-1" style="color:var(--blue-ink);font-family:'Cormorant Garamond',serif">George Ekoue-Aviti</div>
+        <div class="text-sm font-semibold mb-2" style="color:var(--gold)">👑 <span class="lang-fr">Président</span><span class="lang-de">Vorsitzender</span></div>
+        <a href="tel:+491638506425" class="text-sm" style="color:var(--blue-accent)">+49 163 8506425</a>
+      </div>
+      <!-- Secrétaire -->
+      <div class="bureau-card fi fi-delay-1">
+        <div class="bureau-avatar">SB</div>
+        <div class="font-bold text-lg mb-1" style="color:var(--blue-ink);font-family:'Cormorant Garamond',serif">Salifou Bouari</div>
+        <div class="text-sm font-semibold mb-2" style="color:var(--blue-accent)">📋 <span class="lang-fr">Secrétaire Adjoint</span><span class="lang-de">Stellv. Sekretär</span></div>
+      </div>
+      <!-- Trésorier -->
+      <div class="bureau-card fi fi-delay-2">
+        <div class="bureau-avatar">TW</div>
+        <div class="font-bold text-lg mb-1" style="color:var(--blue-ink);font-family:'Cormorant Garamond',serif">Tchabouwe Wahabou</div>
+        <div class="text-sm font-semibold mb-2" style="color:var(--togo-green)">💼 <span class="lang-fr">Trésorier</span><span class="lang-de">Schatzmeister</span></div>
+      </div>
+      <!-- Capitaine -->
+      <div class="bureau-card fi">
+        <div class="bureau-avatar">SZ</div>
+        <div class="font-bold text-lg mb-1" style="color:var(--blue-ink);font-family:'Cormorant Garamond',serif">Sebabe Zakari</div>
+        <div class="text-sm font-semibold mb-2" style="color:#e11d48)">⚽ <span class="lang-fr">Capitaine de l'équipe</span><span class="lang-de">Mannschaftskapitän</span></div>
+      </div>
+      <!-- Sanou -->
+      <div class="bureau-card fi fi-delay-1">
+        <div class="bureau-avatar">SS</div>
+        <div class="font-bold text-lg mb-1" style="color:var(--blue-ink);font-family:'Cormorant Garamond',serif">Sanou Salim</div>
+        <div class="text-sm font-semibold mb-2" style="color:var(--muted)">⭐ <span class="lang-fr">Membre du Bureau</span><span class="lang-de">Vorstandsmitglied</span></div>
+      </div>
+      <!-- Arezouma -->
+      <div class="bureau-card fi fi-delay-2">
+        <div class="bureau-avatar">IA</div>
+        <div class="font-bold text-lg mb-1" style="color:var(--blue-ink);font-family:'Cormorant Garamond',serif">Inoussa Mme Arezima</div>
+        <div class="text-sm font-semibold mb-2" style="color:var(--muted)">⭐ <span class="lang-fr">Membre du Bureau</span><span class="lang-de">Vorstandsmitglied</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ ACTIVITÉS ═══════════════════ -->
+<section id="activites" class="section bg-white">
+  <div class="container">
+    <div class="text-center mb-14 fi">
+      <span class="sec-tag lang-fr">Ce que nous faisons</span>
+      <span class="sec-tag lang-de">Was wir tun</span>
+      <h2 class="sec-title"><span class="lang-fr">Nos <mark>Activités</mark></span><span class="lang-de">Unsere <mark>Aktivitäten</mark></span></h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="card fi" style="border-bottom:4px solid var(--gold)">
+        <div class="p-7">
+          <div class="text-4xl mb-4">🎭</div>
+          <h3 class="text-xl mb-2" style="color:var(--blue-ink)"><span class="lang-fr">Événements culturels</span><span class="lang-de">Kulturelle Veranstaltungen</span></h3>
+          <p class="text-sm" style="color:var(--muted)"><span class="lang-fr">Soirées, célébrations de la Fête Nationale togolaise (27 avril), partage des traditions et gastronomie.</span><span class="lang-de">Abende, Feierlichkeiten zum togoischen Nationalfeiertag (27. April), Traditionsaustausch.</span></p>
+        </div>
+        <div class="px-7 py-3 text-xs font-semibold" style="background:var(--gold-pale);color:var(--blue-ink)"><span class="lang-fr">Tout au long de l'année</span><span class="lang-de">Das ganze Jahr über</span></div>
+      </div>
+      <div class="card fi fi-delay-1" style="border-bottom:4px solid var(--blue-accent)">
+        <div class="p-7">
+          <div class="text-4xl mb-4">🤝</div>
+          <h3 class="text-xl mb-2" style="color:var(--blue-ink)"><span class="lang-fr">Entraide & solidarité</span><span class="lang-de">Gegenseitige Hilfe</span></h3>
+          <p class="text-sm" style="color:var(--muted)"><span class="lang-fr">Soutien aux nouveaux arrivants, aide administrative, orientation dans les démarches en Allemagne.</span><span class="lang-de">Unterstützung für Neuankömmlinge, Verwaltungshilfe, Orientierung in Deutschland.</span></p>
+        </div>
+        <div class="px-7 py-3 text-xs font-semibold" style="background:#eff6ff;color:var(--blue-accent)"><span class="lang-fr">Permanent</span><span class="lang-de">Dauerhaft</span></div>
+      </div>
+      <div class="card fi fi-delay-2" style="border-bottom:4px solid var(--togo-green)">
+        <div class="p-7">
+          <div class="text-4xl mb-4">📚</div>
+          <h3 class="text-xl mb-2" style="color:var(--blue-ink)"><span class="lang-fr">Éducation & formation</span><span class="lang-de">Bildung & Weiterbildung</span></h3>
+          <p class="text-sm" style="color:var(--muted)"><span class="lang-fr">Ateliers, cours de langue, droits et devoirs en Allemagne, accompagnement scolaire.</span><span class="lang-de">Workshops, Sprachkurse, Rechte und Pflichten in Deutschland, Schulbegleitung.</span></p>
+        </div>
+        <div class="px-7 py-3 text-xs font-semibold" style="background:#f0fdf4;color:var(--togo-green)"><span class="lang-fr">Trimestriel</span><span class="lang-de">Vierteljährlich</span></div>
+      </div>
+      <div class="card fi" style="border-bottom:4px solid #f97316">
+        <div class="p-7">
+          <div class="text-4xl mb-4">🍲</div>
+          <h3 class="text-xl mb-2" style="color:var(--blue-ink)"><span class="lang-fr">Gastronomie togolaise</span><span class="lang-de">Togoische Küche</span></h3>
+          <p class="text-sm" style="color:var(--muted)"><span class="lang-fr">Repas communautaires, recettes traditionnelles, initiation à la cuisine togolaise.</span><span class="lang-de">Gemeinschaftsessen, traditionelle Rezepte, Einführung in die togoische Küche.</span></p>
+        </div>
+        <div class="px-7 py-3 text-xs font-semibold" style="background:#fff7ed;color:#ea580c"><span class="lang-fr">Mensuel</span><span class="lang-de">Monatlich</span></div>
+      </div>
+      <div class="card fi fi-delay-1" style="border-bottom:4px solid #a855f7">
+        <div class="p-7">
+          <div class="text-4xl mb-4">🎵</div>
+          <h3 class="text-xl mb-2" style="color:var(--blue-ink)"><span class="lang-fr">Musique & danse</span><span class="lang-de">Musik & Tanz</span></h3>
+          <p class="text-sm" style="color:var(--muted)"><span class="lang-fr">Soirées musicales, rythmes africains, initiation à la danse traditionnelle togolaise.</span><span class="lang-de">Musikabende, afrikanische Rhythmen, Einführung in den togoischen Tanz.</span></p>
+        </div>
+        <div class="px-7 py-3 text-xs font-semibold" style="background:#faf5ff;color:#9333ea"><span class="lang-fr">Événementiel</span><span class="lang-de">Anlassbezogen</span></div>
+      </div>
+      <div class="card fi fi-delay-2" style="border-bottom:4px solid var(--togo-yellow)">
+        <div class="p-7">
+          <div class="text-4xl mb-4">🤲</div>
+          <h3 class="text-xl mb-2" style="color:var(--blue-ink)"><span class="lang-fr">Actions caritatives</span><span class="lang-de">Wohltätige Aktionen</span></h3>
+          <p class="text-sm" style="color:var(--muted)"><span class="lang-fr">Collectes, aide aux familles en difficulté, solidarité avec le Togo.</span><span class="lang-de">Sammlungen, Hilfe für Familien in Not, Solidarität mit Togo.</span></p>
+        </div>
+        <div class="px-7 py-3 text-xs font-semibold" style="background:#fefce8;color:#ca8a04"><span class="lang-fr">Ponctuel</span><span class="lang-de">Punktuell</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTBALL ═══════════════════ -->
+<section id="football" style="background:linear-gradient(140deg,#060f2e,#0b1f4b,#1a3a8f);padding:96px 0">
+  <div class="container">
+    <div class="text-center mb-14 fi">
+      <span class="sec-tag" style="background:rgba(201,168,76,.2);color:var(--gold)"><span class="lang-fr">Sport & Passion</span><span class="lang-de">Sport & Leidenschaft</span></span>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);color:#fff;line-height:1.1;margin-bottom:16px">
+        <span class="lang-fr">Football <mark style="background:none;color:var(--gold)">UTBW</mark></span>
+        <span class="lang-de">Fußball <mark style="background:none;color:var(--gold)">UTBW</mark></span>
+      </h2>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="fi space-y-5">
+        <div class="rounded-2xl p-6" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)">
+          <h3 class="text-white font-bold text-lg mb-4">📅 <span class="lang-fr">Planning hebdomadaire</span><span class="lang-de">Wöchentlicher Plan</span></h3>
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between" style="color:rgba(255,255,255,.8)">
+              <span>📅 <span class="lang-fr">Jour</span><span class="lang-de">Tag</span></span>
+              <span class="text-yellow-400 font-semibold"><span class="lang-fr">Chaque samedi</span><span class="lang-de">Jeden Samstag</span></span>
+            </div>
+            <div class="flex justify-between" style="color:rgba(255,255,255,.8)">
+              <span>⏰ <span class="lang-fr">Horaire</span><span class="lang-de">Uhrzeit</span></span>
+              <span class="text-yellow-400 font-semibold">16h00 – 18h00</span>
+            </div>
+            <div class="flex justify-between" style="color:rgba(255,255,255,.8)">
+              <span>⚽ <span class="lang-fr">Capitaine</span><span class="lang-de">Kapitän</span></span>
+              <span class="text-yellow-400 font-semibold">Sebabe Zakari</span>
+            </div>
+            <div class="flex justify-between" style="color:rgba(255,255,255,.8)">
+              <span>🎽 <span class="lang-fr">Niveau</span><span class="lang-de">Niveau</span></span>
+              <span class="text-yellow-400 font-semibold"><span class="lang-fr">Tous niveaux</span><span class="lang-de">Alle Niveaus</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-2xl p-6" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)">
+          <h3 class="text-white font-bold text-lg mb-4">🏆 <span class="lang-fr">Nos équipes</span><span class="lang-de">Unsere Teams</span></h3>
+          <ul class="space-y-2 text-sm" style="color:rgba(255,255,255,.8)">
+            <li class="flex items-center gap-2"><span style="color:var(--gold)">▸</span><span class="lang-fr">Équipe senior — adultes de tous niveaux</span><span class="lang-de">Seniorenmannschaft — Erwachsene aller Niveaus</span></li>
+            <li class="flex items-center gap-2"><span style="color:var(--gold)">▸</span><span class="lang-fr">Équipe loisir — matchs amicaux</span><span class="lang-de">Freizeitteam — Freundschaftsspiele</span></li>
+            <li class="flex items-center gap-2"><span style="color:var(--gold)">▸</span><span class="lang-fr">Tournois inter-communautaires</span><span class="lang-de">Interkommunale Turniere</span></li>
+          </ul>
+        </div>
+        <a href="https://wa.me/491638506425?text=Bonjour%2C+je+veux+rejoindre+le+football+UTBW" target="_blank" rel="noopener" class="btn-gold flex items-center gap-3 justify-center">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span class="lang-fr">Rejoindre via WhatsApp</span><span class="lang-de">Per WhatsApp beitreten</span>
+        </a>
+      </div>
+      <!-- Visual -->
+      <div class="fi fi-delay-2 flex justify-center">
+        <div class="rounded-3xl p-10 text-center" style="background:rgba(255,255,255,.05);border:2px solid rgba(201,168,76,.25);max-width:320px;width:100%">
+          <div style="font-size:7rem;line-height:1">⚽</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);font-weight:700;margin-top:16px">UTBW FC</div>
+          <div style="color:rgba(255,255,255,.5);font-size:.85rem;margin-top:8px">Union des Togolais de BW</div>
+          <div style="margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center">
+            <div><div style="color:#fff;font-size:1.4rem;font-weight:700">2</div><div style="color:rgba(255,255,255,.4);font-size:.7rem"><span class="lang-fr">Équipes</span><span class="lang-de">Teams</span></div></div>
+            <div><div style="color:#fff;font-size:1.4rem">🏆</div><div style="color:rgba(255,255,255,.4);font-size:.7rem"><span class="lang-fr">Tournois</span><span class="lang-de">Turniere</span></div></div>
+            <div><div style="color:#fff;font-size:1.4rem">🤝</div><div style="color:rgba(255,255,255,.4);font-size:.7rem"><span class="lang-fr">Amitié</span><span class="lang-de">Freundschaft</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ GALERIE ═══════════════════ -->
+<section id="galerie" class="section bg-white">
+  <div class="container">
+    <div class="text-center mb-12 fi">
+      <span class="sec-tag lang-fr">Nos souvenirs</span>
+      <span class="sec-tag lang-de">Unsere Erinnerungen</span>
+      <h2 class="sec-title"><span class="lang-fr"><mark>Galerie</mark> Photos</span><span class="lang-de"><mark>Foto</mark>galerie</span></h2>
+      <p class="text-sm mt-4" style="color:var(--muted)">
+        <span class="lang-fr">Les photos sont publiées avec consentement · Voir <a href="#datenschutz" style="color:var(--blue-accent)">Datenschutzerklärung</a></span>
+        <span class="lang-de">Fotos werden mit Einwilligung veröffentlicht · Siehe <a href="#datenschutz" style="color:var(--blue-accent)">Datenschutzerklärung</a></span>
+      </p>
+    </div>
+    <!-- Filter -->
+    <div class="flex flex-wrap gap-3 justify-center mb-8 fi">
+      <button onclick="galFilter('all',this)" class="gf-btn active px-5 py-2 rounded-full text-sm font-semibold border-2 transition-all" style="border-color:var(--blue-ink);background:var(--blue-ink);color:#fff">
+        <span class="lang-fr">Tous</span><span class="lang-de">Alle</span>
+      </button>
+      <button onclick="galFilter('culture',this)" class="gf-btn px-5 py-2 rounded-full text-sm font-semibold border-2 transition-all" style="border-color:#e5e7eb;color:var(--muted)">
+        <span class="lang-fr">Culture</span><span class="lang-de">Kultur</span>
+      </button>
+      <button onclick="galFilter('football',this)" class="gf-btn px-5 py-2 rounded-full text-sm font-semibold border-2 transition-all" style="border-color:#e5e7eb;color:var(--muted)">Football</button>
+      <button onclick="galFilter('events',this)" class="gf-btn px-5 py-2 rounded-full text-sm font-semibold border-2 transition-all" style="border-color:#e5e7eb;color:var(--muted)">
+        <span class="lang-fr">Événements</span><span class="lang-de">Veranstaltungen</span>
+      </button>
+    </div>
+    <div class="gal-grid fi" id="gal-grid">
+      <div class="gal-item" data-cat="culture" onclick="openLb('🎭','Soirée culturelle UTBW')">
+        <div class="gal-placeholder" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe)">🎭</div>
+        <div class="gal-cap"><span class="lang-fr">Soirée culturelle</span><span class="lang-de">Kulturabend</span></div>
+      </div>
+      <div class="gal-item" data-cat="football" onclick="openLb('⚽','Tournoi de football UTBW')">
+        <div class="gal-placeholder" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0)">⚽</div>
+        <div class="gal-cap"><span class="lang-fr">Tournoi de football</span><span class="lang-de">Fußballturnier</span></div>
+      </div>
+      <div class="gal-item" data-cat="events" onclick="openLb('🇹🇬','Fête Nationale du Togo')">
+        <div class="gal-placeholder" style="background:linear-gradient(135deg,#fef9c3,#fde68a)">🇹🇬</div>
+        <div class="gal-cap"><span class="lang-fr">Fête Nationale</span><span class="lang-de">Nationalfeiertag</span></div>
+      </div>
+      <div class="gal-item" data-cat="events" onclick="openLb('🎉','Réunion mensuelle UTBW')">
+        <div class="gal-placeholder" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe)">🎉</div>
+        <div class="gal-cap"><span class="lang-fr">Réunion mensuelle</span><span class="lang-de">Monatstreffen</span></div>
+      </div>
+      <div class="gal-item" data-cat="football" onclick="openLb('🏆','Remise de trophée')">
+        <div class="gal-placeholder" style="background:linear-gradient(135deg,#fee2e2,#fecaca)">🏆</div>
+        <div class="gal-cap"><span class="lang-fr">Remise de trophée</span><span class="lang-de">Trophäenübergabe</span></div>
+      </div>
+      <div class="gal-item" data-cat="culture" onclick="openLb('🍲','Repas communautaire')">
+        <div class="gal-placeholder" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd)">🍲</div>
+        <div class="gal-cap"><span class="lang-fr">Repas communautaire</span><span class="lang-de">Gemeinschaftsessen</span></div>
+      </div>
+    </div>
+    <p class="text-center text-sm mt-8" style="color:var(--muted)">
+      📸 <span class="lang-fr">Partagez vos photos :</span><span class="lang-de">Fotos einsenden:</span>
+      <a href="mailto:kontakt.utbw-ev@hotmail.com" style="color:var(--blue-accent)"> kontakt.utbw-ev@hotmail.com</a>
+    </p>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lb" onclick="closeLb()">
+  <span id="lb-close" onclick="closeLb()">×</span>
+  <div id="lb-content" style="font-size:10rem;text-align:center"></div>
+  <div id="lb-title" style="color:#fff;font-size:1rem;margin-top:16px;opacity:.7"></div>
+</div>
+
+<!-- ═══════════════════ ÉVÉNEMENTS ═══════════════════ -->
+<section id="evenements" class="section section-alt">
+  <div class="container">
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+      <div class="fi">
+        <span class="sec-tag lang-fr">Agenda</span>
+        <span class="sec-tag lang-de">Kalender</span>
+        <h2 class="sec-title"><span class="lang-fr">Prochains <mark>Événements</mark></span><span class="lang-de">Kommende <mark>Veranstaltungen</mark></span></h2>
+        <div id="events-list" class="mt-8 space-y-0">
+          <!-- Events rendered by JS -->
+        </div>
+      </div>
+      <!-- Réunion / Entraînement fixed info -->
+      <div class="fi fi-delay-1 space-y-5">
+        <div class="card p-7">
+          <div class="text-3xl mb-4">📅</div>
+          <h3 class="text-xl mb-3" style="color:var(--blue-ink)"><span class="lang-fr">Réunion mensuelle</span><span class="lang-de">Monatliches Treffen</span></h3>
+          <p class="text-sm mb-3" style="color:var(--muted)"><span class="lang-fr">Chaque <strong>dernier dimanche</strong> du mois. Tous les membres sont invités.</span><span class="lang-de">Jeden <strong>letzten Sonntag</strong> des Monats. Alle Mitglieder sind eingeladen.</span></p>
+          <div class="text-xs font-semibold px-3 py-1 rounded-full inline-block" style="background:var(--gold-pale);color:var(--blue-ink)">📍 Ravensburg</div>
+        </div>
+        <div class="card p-7">
+          <div class="text-3xl mb-4">⚽</div>
+          <h3 class="text-xl mb-3" style="color:var(--blue-ink)"><span class="lang-fr">Entraînement football</span><span class="lang-de">Fußballtraining</span></h3>
+          <p class="text-sm mb-3" style="color:var(--muted)"><span class="lang-fr">Chaque <strong>samedi de 16h à 18h</strong>. Venez en tenue de sport !</span><span class="lang-de">Jeden <strong>Samstag von 16 bis 18 Uhr</strong>. Bitte Sportbekleidung mitbringen!</span></p>
+          <div class="text-xs font-semibold px-3 py-1 rounded-full inline-block" style="background:#dcfce7;color:var(--togo-green)">⚽ Capitaine: Sebabe Zakari</div>
+        </div>
+        <div class="card p-6 text-center" style="background:var(--blue-ink)">
+          <div class="text-white font-bold mb-2"><span class="lang-fr">Proposer un événement</span><span class="lang-de">Veranstaltung vorschlagen</span></div>
+          <a href="mailto:kontakt.utbw-ev@hotmail.com?subject=Proposition evenement UTBW" class="btn-gold" style="font-size:.82rem;padding:8px 20px">
+            <span class="lang-fr">Écrire au bureau</span><span class="lang-de">Dem Vorstand schreiben</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ ADHÉSION ═══════════════════ -->
+<section id="adhesion" class="section bg-white">
+  <div class="container">
+    <div class="text-center mb-14 fi">
+      <span class="sec-tag lang-fr">Nous rejoindre</span>
+      <span class="sec-tag lang-de">Mitglied werden</span>
+      <h2 class="sec-title"><span class="lang-fr"><mark>Adhésion</mark> UTBW</span><span class="lang-de"><mark>Mitgliedschaft</mark> UTBW</span></h2>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-10 items-start">
+      <!-- Tarif -->
+      <div class="fi">
+        <div class="card p-8" style="border:3px solid var(--gold)">
+          <div class="text-5xl mb-4 text-center">🌟</div>
+          <h3 class="text-center text-2xl mb-6" style="color:var(--blue-ink)"><span class="lang-fr">Membre Actif</span><span class="lang-de">Aktives Mitglied</span></h3>
+          <div class="rounded-2xl p-6 text-center mb-6" style="background:var(--blue-ink)">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:var(--gold)">50€</div>
+            <div style="color:rgba(255,255,255,.6);font-size:.85rem;margin-top:4px"><span class="lang-fr">Frais d'adhésion unique</span><span class="lang-de">Einmalige Aufnahmegebühr</span></div>
+            <div style="color:rgba(255,255,255,.9);font-size:1.1rem;margin-top:8px;font-weight:600">+ 10€ / <span class="lang-fr">mois</span><span class="lang-de">Monat</span></div>
+          </div>
+          <ul class="space-y-3 text-sm mb-6" style="color:var(--muted)">
+            <li class="flex items-center gap-2"><span style="color:var(--togo-green)">✓</span><span class="lang-fr">Participation à tous les événements</span><span class="lang-de">Teilnahme an allen Veranstaltungen</span></li>
+            <li class="flex items-center gap-2"><span style="color:var(--togo-green)">✓</span><span class="lang-fr">Accès à la section football</span><span class="lang-de">Zugang zur Fußballsektion</span></li>
+            <li class="flex items-center gap-2"><span style="color:var(--togo-green)">✓</span><span class="lang-fr">Droit de vote en assemblée</span><span class="lang-de">Stimmrecht in der Versammlung</span></li>
+            <li class="flex items-center gap-2"><span style="color:var(--togo-green)">✓</span><span class="lang-fr">Réseau et entraide communautaire</span><span class="lang-de">Netzwerk und gegenseitige Hilfe</span></li>
+            <li class="flex items-center gap-2"><span style="color:var(--togo-green)">✓</span><span class="lang-fr">Newsletter exclusive</span><span class="lang-de">Exklusiver Newsletter</span></li>
+          </ul>
+          <div class="text-xs p-4 rounded-xl" style="background:var(--off);color:var(--muted)">
+            💳 <span class="lang-fr">Paiement par virement ou espèces lors des réunions. Contacter le trésorier : Tchabouwe Wahabou</span>
+            <span class="lang-de">Zahlung per Überweisung oder bar bei Treffen. Kontakt Schatzmeister: Tchabouwe Wahabou</span>
+          </div>
+        </div>
+      </div>
+      <!-- Form -->
+      <div class="fi fi-delay-1">
+        <div class="card p-8">
+          <h3 class="text-xl mb-6" style="color:var(--blue-ink)">📋 <span class="lang-fr">Demande d'adhésion</span><span class="lang-de">Mitgliedsantrag</span></h3>
+          <form id="adh-form" onsubmit="submitAdh(event)" novalidate>
+            <div class="grid sm:grid-cols-2 gap-4 mb-4">
+              <div><label class="flabel lang-fr">Prénom *</label><label class="flabel lang-de">Vorname *</label><input type="text" required class="finput" placeholder="Prénom / Vorname"/></div>
+              <div><label class="flabel lang-fr">Nom *</label><label class="flabel lang-de">Nachname *</label><input type="text" required class="finput" placeholder="Nom / Nachname"/></div>
+            </div>
+            <div class="mb-4"><label class="flabel">E-mail *</label><input type="email" required class="finput" placeholder="email@exemple.com"/></div>
+            <div class="mb-4"><label class="flabel">Téléphone / Telefon</label><input type="tel" class="finput" placeholder="+49 …"/></div>
+            <div class="mb-4"><label class="flabel lang-fr">Ville *</label><label class="flabel lang-de">Stadt *</label><input type="text" class="finput" placeholder="Ravensburg…"/></div>
+            <div class="mb-5"><label class="flabel lang-fr">Message</label><label class="flabel lang-de">Nachricht</label><textarea class="finput" rows="3" style="resize:none" placeholder="…"></textarea></div>
+            <div class="mb-5 flex items-start gap-3">
+              <input type="checkbox" id="c-adh" required style="margin-top:3px"/>
+              <label for="c-adh" class="text-xs" style="color:var(--muted)">
+                <span class="lang-fr">J'accepte le traitement de mes données conformément au RGPD. <a href="#datenschutz" style="color:var(--blue-accent)">Datenschutz</a></span>
+                <span class="lang-de">Ich stimme der Verarbeitung meiner Daten gemäß DSGVO zu. <a href="#datenschutz" style="color:var(--blue-accent)">Datenschutz</a></span>
+              </label>
+            </div>
+            <button type="submit" class="btn-blue w-full" style="background:var(--blue-ink);border-color:var(--blue-ink);color:#fff;padding:14px">
+              <span class="lang-fr">Envoyer la demande ✉️</span><span class="lang-de">Antrag senden ✉️</span>
+            </button>
+          </form>
+          <div id="adh-ok" style="display:none;text-align:center;padding:32px">
+            <div style="font-size:3rem">🎉</div>
+            <div class="font-bold mt-3" style="color:var(--togo-green);font-size:1.1rem"><span class="lang-fr">Demande envoyée !</span><span class="lang-de">Antrag gesendet!</span></div>
+            <div class="text-sm mt-2" style="color:var(--muted)"><span class="lang-fr">Nous vous contacterons prochainement.</span><span class="lang-de">Wir melden uns bald bei Ihnen.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ RÈGLEMENT ═══════════════════ -->
+<section id="reglement" class="section section-alt">
+  <div class="container max-w-3xl mx-auto">
+    <div class="text-center mb-10 fi">
+      <span class="sec-tag lang-fr">Documents officiels</span>
+      <span class="sec-tag lang-de">Offizielle Dokumente</span>
+      <h2 class="sec-title"><span class="lang-fr"><mark>Règlement</mark> Intérieur</span><span class="lang-de"><mark>Vereins</mark>ordnung</span></h2>
+    </div>
+    <div class="fi">
+      <div id="reglement-acc" class="card p-8">
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggleAcc(this)">
+            <span><span class="lang-fr">Art. 1 — Nom et siège de l'association</span><span class="lang-de">Art. 1 — Name und Sitz des Vereins</span></span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body">
+            <span class="lang-fr">L'association est dénommée <strong>Union des Togolais de Baden-Württemberg e.V. (UTBW e.V.)</strong>. Son siège social est à Ravensburg, Mühlbruckstraße 16, 88212. Numéro d'enregistrement : VR 550791.</span>
+            <span class="lang-de">Der Verein trägt den Namen <strong>Union des Togolais de Baden-Württemberg e.V. (UTBW e.V.)</strong>. Der Vereinssitz ist Ravensburg, Mühlbruckstraße 16, 88212. Vereinsregisternummer: VR 550791.</span>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggleAcc(this)">
+            <span><span class="lang-fr">Art. 2 — Objectifs et buts</span><span class="lang-de">Art. 2 — Ziele und Zwecke</span></span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body">
+            <span class="lang-fr">L'association a pour objectifs : la promotion de la culture togolaise, l'entraide entre membres, le sport et les loisirs, l'intégration dans la société allemande, et le maintien des liens avec le Togo.</span>
+            <span class="lang-de">Der Verein verfolgt folgende Ziele: Förderung der togoischen Kultur, gegenseitige Hilfe unter Mitgliedern, Sport und Freizeit, Integration in die deutsche Gesellschaft und Aufrechterhaltung der Verbindungen zu Togo.</span>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggleAcc(this)">
+            <span><span class="lang-fr">Art. 3 — Adhésion et cotisations</span><span class="lang-de">Art. 3 — Mitgliedschaft und Beiträge</span></span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body">
+            <span class="lang-fr">Le droit d'adhésion est fixé à <strong>50 euros</strong>. La cotisation mensuelle est de <strong>10 euros</strong>. Tout membre à jour de sa cotisation bénéficie de l'ensemble des droits et avantages de l'association.</span>
+            <span class="lang-de">Die Aufnahmegebühr beträgt <strong>50 Euro</strong>. Der monatliche Beitrag beträgt <strong>10 Euro</strong>. Jedes Mitglied, das seinen Beitrag entrichtet hat, genießt alle Rechte und Vorteile des Vereins.</span>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggleAcc(this)">
+            <span><span class="lang-fr">Art. 4 — Bureau exécutif</span><span class="lang-de">Art. 4 — Geschäftsführender Vorstand</span></span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body">
+            <span class="lang-fr">Le bureau est composé du Président, du Secrétaire Adjoint, du Trésorier, du Capitaine de l'équipe et de membres supplémentaires élus en assemblée générale. Les mandats durent 2 ans.</span>
+            <span class="lang-de">Der Vorstand besteht aus dem Vorsitzenden, dem stellvertretenden Sekretär, dem Schatzmeister, dem Mannschaftskapitän und weiteren in der Hauptversammlung gewählten Mitgliedern. Die Amtszeit beträgt 2 Jahre.</span>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggleAcc(this)">
+            <span><span class="lang-fr">Art. 5 — Réunions</span><span class="lang-de">Art. 5 — Versammlungen</span></span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body">
+            <span class="lang-fr">La réunion mensuelle se tient le <strong>dernier dimanche de chaque mois</strong>. L'assemblée générale annuelle a lieu une fois par an. Les décisions sont prises à la majorité simple.</span>
+            <span class="lang-de">Das monatliche Treffen findet am <strong>letzten Sonntag des Monats</strong> statt. Die jährliche Hauptversammlung findet einmal pro Jahr statt. Entscheidungen werden mit einfacher Mehrheit getroffen.</span>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" onclick="toggleAcc(this)">
+            <span><span class="lang-fr">Art. 6 — Section Football</span><span class="lang-de">Art. 6 — Fußballsektion</span></span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body">
+            <span class="lang-fr">La section football de l'UTBW e.V. organise des entraînements chaque samedi de 16h à 18h. Elle est dirigée par le capitaine Sebabe Zakari. Tous les membres en règle peuvent participer.</span>
+            <span class="lang-de">Die Fußballsektion des UTBW e.V. organisiert jeden Samstag von 16 bis 18 Uhr Trainings. Sie wird vom Kapitän Sebabe Zakari geleitet. Alle Mitglieder in gutem Ansehen können teilnehmen.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ CONTACT ═══════════════════ -->
+<section id="contact" class="section bg-white">
+  <div class="container">
+    <div class="text-center mb-14 fi">
+      <span class="sec-tag lang-fr">Nous écrire</span>
+      <span class="sec-tag lang-de">Uns schreiben</span>
+      <h2 class="sec-title"><span class="lang-fr"><mark>Contact</mark></span><span class="lang-de"><mark>Kontakt</mark></span></h2>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-10">
+      <!-- Info -->
+      <div class="fi space-y-4">
+        <div class="card p-6 flex items-start gap-4">
+          <div class="text-2xl">📍</div>
+          <div>
+            <div class="font-semibold mb-1" style="color:var(--blue-ink)"><span class="lang-fr">Adresse</span><span class="lang-de">Adresse</span></div>
+            <div class="text-sm" style="color:var(--muted)">Mühlbruckstraße 16<br/>88212 Ravensburg, Deutschland</div>
+          </div>
+        </div>
+        <div class="card p-6 flex items-start gap-4">
+          <div class="text-2xl">✉️</div>
+          <div>
+            <div class="font-semibold mb-1" style="color:var(--blue-ink)">E-mail</div>
+            <a href="mailto:kontakt.utbw-ev@hotmail.com" style="color:var(--blue-accent);font-size:.9rem">kontakt.utbw-ev@hotmail.com</a>
+          </div>
+        </div>
+        <div class="card p-6 flex items-start gap-4">
+          <div class="text-2xl">📞</div>
+          <div>
+            <div class="font-semibold mb-1" style="color:var(--blue-ink)"><span class="lang-fr">Téléphone (Président)</span><span class="lang-de">Telefon (Vorsitzender)</span></div>
+            <a href="tel:+491638506425" style="color:var(--blue-accent);font-size:.9rem">+49 163 8506425</a>
+            <div class="text-xs mt-1" style="color:var(--muted)">George Ekoue-Aviti</div>
+          </div>
+        </div>
+        <div class="card p-6 flex items-start gap-4">
+          <div class="text-2xl" style="color:#25d366">💬</div>
+          <div>
+            <div class="font-semibold mb-2" style="color:var(--blue-ink)">WhatsApp</div>
+            <a href="https://wa.me/491638506425?text=Bonjour+UTBW+e.V." target="_blank" rel="noopener" style="display:inline-block;padding:8px 20px;background:#25d366;color:#fff;border-radius:50px;font-size:.85rem;font-weight:600;text-decoration:none">
+              <span class="lang-fr">Écrire via WhatsApp</span><span class="lang-de">Per WhatsApp schreiben</span>
+            </a>
+          </div>
+        </div>
+        <div class="card p-6 flex items-start gap-4">
+          <div class="text-2xl">🔗</div>
+          <div>
+            <div class="font-semibold mb-1" style="color:var(--blue-ink)"><span class="lang-fr">Site officiel</span><span class="lang-de">Offizielle Website</span></div>
+            <a href="https://utbw-community.vercel.app" style="color:var(--blue-accent);font-size:.9rem">https://utbw-community.vercel.app</a>
+          </div>
+        </div>
+      </div>
+      <!-- Form -->
+      <div class="fi fi-delay-1">
+        <div class="card p-8">
+          <h3 class="text-xl mb-6" style="color:var(--blue-ink)"><span class="lang-fr">Envoyer un message</span><span class="lang-de">Nachricht senden</span></h3>
+          <form id="cnt-form" onsubmit="submitCnt(event)" novalidate>
+            <div class="mb-4"><label class="flabel lang-fr">Nom complet *</label><label class="flabel lang-de">Vollständiger Name *</label><input type="text" required class="finput" placeholder="Nom / Name"/></div>
+            <div class="mb-4"><label class="flabel">E-mail *</label><input type="email" required class="finput" placeholder="email@exemple.com"/></div>
+            <div class="mb-4"><label class="flabel lang-fr">Objet</label><label class="flabel lang-de">Betreff</label><input type="text" class="finput" placeholder="Objet / Betreff"/></div>
+            <div class="mb-5"><label class="flabel lang-fr">Message *</label><label class="flabel lang-de">Nachricht *</label><textarea required class="finput" rows="5" style="resize:none" placeholder="…"></textarea></div>
+            <div class="mb-5 flex items-start gap-3">
+              <input type="checkbox" id="c-cnt" required style="margin-top:3px"/>
+              <label for="c-cnt" class="text-xs" style="color:var(--muted)">
+                <span class="lang-fr">Consentement RGPD — <a href="#datenschutz" style="color:var(--blue-accent)">Datenschutz</a></span>
+                <span class="lang-de">DSGVO-Einwilligung — <a href="#datenschutz" style="color:var(--blue-accent)">Datenschutz</a></span>
+              </label>
+            </div>
+            <button type="submit" class="btn-gold w-full" style="text-align:center;padding:14px">
+              <span class="lang-fr">Envoyer 📩</span><span class="lang-de">Senden 📩</span>
+            </button>
+          </form>
+          <div id="cnt-ok" style="display:none;text-align:center;padding:24px">
+            <div style="font-size:3rem">✅</div>
+            <div class="font-bold mt-3" style="color:var(--togo-green)"><span class="lang-fr">Message envoyé !</span><span class="lang-de">Nachricht gesendet!</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PARTENAIRES ═══════════════════ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="text-center mb-10 fi">
+      <span class="sec-tag lang-fr">Nos partenaires</span>
+      <span class="sec-tag lang-de">Unsere Partner</span>
+      <h2 class="sec-title"><span class="lang-fr"><mark>Partenaires</mark></span><span class="lang-de"><mark>Partner</mark></span></h2>
+    </div>
+    <div class="fi flex flex-wrap justify-center gap-8 items-center">
+      <div class="card px-10 py-6 text-center" style="min-width:160px">
+        <div class="text-4xl mb-3">🇩🇪</div>
+        <div class="text-sm font-semibold" style="color:var(--blue-ink)">Ravensburg</div>
+        <div class="text-xs" style="color:var(--muted)">Baden-Württemberg</div>
+      </div>
+      <div class="card px-10 py-6 text-center" style="min-width:160px">
+        <div class="text-4xl mb-3">🇹🇬</div>
+        <div class="text-sm font-semibold" style="color:var(--blue-ink)">Togo</div>
+        <div class="text-xs" style="color:var(--muted)"><span class="lang-fr">Communauté togolaise</span><span class="lang-de">Togoische Gemeinschaft</span></div>
+      </div>
+      <div class="card px-10 py-6 text-center" style="min-width:160px;opacity:.5">
+        <div class="text-4xl mb-3">🤝</div>
+        <div class="text-sm font-semibold" style="color:var(--blue-ink)"><span class="lang-fr">Votre organisation</span><span class="lang-de">Ihre Organisation</span></div>
+        <div class="text-xs" style="color:var(--blue-accent)"><a href="mailto:kontakt.utbw-ev@hotmail.com" style="color:var(--blue-accent)"><span class="lang-fr">Devenir partenaire</span><span class="lang-de">Partner werden</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ IMPRESSUM ═══════════════════ -->
+<section id="impressum" class="section bg-white">
+  <div class="container max-w-3xl mx-auto">
+    <h2 class="sec-title mb-8 fi">Impressum</h2>
+    <div class="card p-8 fi text-sm leading-relaxed space-y-4" style="color:var(--muted)">
+      <p><strong style="color:var(--blue-ink)">Angaben gemäß § 5 TMG:</strong></p>
+      <p><strong>Union des Togolais de Baden-Württemberg e.V. (UTBW e.V.)</strong><br/>Mühlbruckstraße 16 · 88212 Ravensburg · Deutschland</p>
+      <p><strong>Vereinsregisternummer:</strong> VR 550791<br/><strong>Rechtsstatus:</strong> Vereinigung nach Artikel 9 des Grundgesetzes der Bundesrepublik Deutschland</p>
+      <p><strong>Vertreten durch den Vorstand:</strong><br/>Vorsitzender: George Ekoue-Aviti<br/>Stellv. Sekretär: Salifou Bouari<br/>Schatzmeister: Tchabouwe Wahabou</p>
+      <p><strong>Kontakt:</strong><br/>📞 <a href="tel:+491638506425" style="color:var(--blue-accent)">+49 163 8506425</a><br/>✉️ <a href="mailto:kontakt.utbw-ev@hotmail.com" style="color:var(--blue-accent)">kontakt.utbw-ev@hotmail.com</a></p>
+      <p><strong>Haftungshinweis:</strong> Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für externe Links. Für den Inhalt verlinkter Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ DATENSCHUTZ ═══════════════════ -->
+<section id="datenschutz" class="section section-alt">
+  <div class="container max-w-3xl mx-auto">
+    <h2 class="sec-title mb-8 fi">Datenschutzerklärung</h2>
+    <div class="card p-8 fi text-sm leading-relaxed space-y-5" style="color:var(--muted)">
+      <div><h3 class="font-bold text-base mb-2" style="color:var(--blue-ink)">1. Verantwortlicher (Responsable)</h3><p>UTBW e.V., Mühlbruckstraße 16, 88212 Ravensburg · kontakt.utbw-ev@hotmail.com</p></div>
+      <div><h3 class="font-bold text-base mb-2" style="color:var(--blue-ink)">2. Erhebung personenbezogener Daten</h3><p>Wir erheben Name, E-Mail und Telefonnummer ausschließlich zur Mitgliederverwaltung und Beantwortung von Anfragen. Keine Weitergabe an Dritte. Keine Werbenutzung.</p></div>
+      <div><h3 class="font-bold text-base mb-2" style="color:var(--blue-ink)">3. Rechtsgrundlage (DSGVO)</h3><p>Art. 6 Abs. 1 lit. a DSGVO (Einwilligung) und Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).</p></div>
+      <div><h3 class="font-bold text-base mb-2" style="color:var(--blue-ink)">4. Fotos & Bilder</h3><p>Fotos werden nur mit ausdrücklicher Einwilligung der betroffenen Personen veröffentlicht. Jede Person kann die Entfernung ihres Fotos jederzeit verlangen.</p></div>
+      <div><h3 class="font-bold text-base mb-2" style="color:var(--blue-ink)">5. Cookies</h3><p>Diese Website verwendet keine Tracking-Cookies oder Analyse-Tools. Keine Weitergabe personenbezogener Daten an Dritte.</p></div>
+      <div><h3 class="font-bold text-base mb-2" style="color:var(--blue-ink)">6. Ihre Rechte</h3><p>Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit gemäß DSGVO. Kontakt: kontakt.utbw-ev@hotmail.com</p></div>
+      <div><h3 class="font-bold text-base mb-2" style="color:var(--blue-ink)">7. Speicherung</h3><p>Daten werden nur so lange gespeichert wie für die Vereinsverwaltung notwendig oder gesetzlich vorgeschrieben.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<div class="flag-stripe"></div>
+<footer style="background:var(--blue-ink);color:rgba(255,255,255,.7);padding:64px 0 32px">
+  <div class="container">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+      <div>
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-12 h-12 rounded-full border-2 flex items-center justify-center" style="border-color:var(--gold)">
+            <span style="color:var(--gold);font-weight:700;font-size:.7rem;font-family:'Cormorant Garamond',serif">UTBW</span>
+          </div>
+          <div style="color:#fff;font-weight:700;font-family:'Cormorant Garamond',serif;font-size:1.1rem">UTBW e.V.</div>
+        </div>
+        <p style="font-size:.82rem;line-height:1.7"><span class="lang-fr">Union des Togolais de Baden-Württemberg — Communauté, culture, solidarité.</span><span class="lang-de">Vereinigung der Togoer in Baden-Württemberg — Gemeinschaft, Kultur, Solidarität.</span></p>
+        <div style="margin-top:12px;font-size:.75rem;opacity:.5">VR 550791 · Art. 9 GG</div>
+      </div>
+      <div>
+        <h4><span class="lang-fr">Navigation</span><span class="lang-de">Navigation</span></h4>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:.85rem">
+          <a href="#accueil"><span class="lang-fr">Accueil</span><span class="lang-de">Startseite</span></a>
+          <a href="#apropos"><span class="lang-fr">À propos</span><span class="lang-de">Über uns</span></a>
+          <a href="#bureau"><span class="lang-fr">Bureau</span><span class="lang-de">Vorstand</span></a>
+          <a href="#activites"><span class="lang-fr">Activités</span><span class="lang-de">Aktivitäten</span></a>
+          <a href="#football">Football</a>
+        </div>
+      </div>
+      <div>
+        <h4><span class="lang-fr">Infos</span><span class="lang-de">Infos</span></h4>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:.85rem">
+          <a href="#galerie"><span class="lang-fr">Galerie</span><span class="lang-de">Galerie</span></a>
+          <a href="#evenements"><span class="lang-fr">Événements</span><span class="lang-de">Veranstaltungen</span></a>
+          <a href="#adhesion"><span class="lang-fr">Adhésion</span><span class="lang-de">Mitgliedschaft</span></a>
+          <a href="#contact">Contact</a>
+          <a href="#impressum">Impressum</a>
+          <a href="#datenschutz">Datenschutz</a>
+        </div>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <div style="font-size:.82rem;display:flex;flex-direction:column;gap:6px">
+          <div>📍 Mühlbruckstraße 16<br/>88212 Ravensburg</div>
+          <div>✉️ <a href="mailto:kontakt.utbw-ev@hotmail.com">kontakt.utbw-ev@hotmail.com</a></div>
+          <div>📞 <a href="tel:+491638506425">+49 163 8506425</a></div>
+          <div>🌐 <a href="https://utbw-community.vercel.app">utbw-community.vercel.app</a></div>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:.78rem;opacity:.5">
+      <div>© 2025 UTBW e.V. · <span class="lang-fr">Tous droits réservés</span><span class="lang-de">Alle Rechte vorbehalten</span></div>
+      <div style="display:flex;gap:16px"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp -->
+<a id="wa" href="https://wa.me/491638506425?text=Bonjour+UTBW+e.V." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Back to top -->
+<button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Top">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+</button>
+
+<!-- ═══════════════════ ADMIN PANEL ═══════════════════ -->
+<div id="admin-panel">
+  <div class="admin-box">
+    <div class="admin-header">
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700">⚙️ Admin UTBW e.V.</div>
+        <div style="font-size:.8rem;opacity:.6;margin-top:2px"><span class="lang-fr">Panneau d'administration</span><span class="lang-de">Verwaltungsbereich</span></div>
+      </div>
+      <button onclick="closeAdmin()" style="color:rgba(255,255,255,.7);font-size:1.6rem;background:none;border:none;cursor:pointer;line-height:1;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.7)'">×</button>
+    </div>
+    <!-- Login -->
+    <div id="admin-login" style="padding:40px">
+      <div style="max-width:320px;margin:0 auto;text-align:center">
+        <div style="font-size:3rem;margin-bottom:16px">🔐</div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--blue-ink);margin-bottom:24px"><span class="lang-fr">Connexion administrateur</span><span class="lang-de">Administrator-Login</span></h3>
+        <input type="password" id="admin-pw" class="finput" placeholder="Mot de passe / Passwort" style="margin-bottom:12px" onkeydown="if(event.key==='Enter')checkPw()"/>
+        <button onclick="checkPw()" class="btn-blue w-full" style="padding:12px"><span class="lang-fr">Connexion</span><span class="lang-de">Anmelden</span></button>
+        <div id="pw-err" style="color:#dc2626;font-size:.82rem;margin-top:8px;display:none"><span class="lang-fr">Mot de passe incorrect</span><span class="lang-de">Falsches Passwort</span></div>
+        <div style="margin-top:16px;font-size:.75rem;color:var(--muted)"><span class="lang-fr">Mot de passe par défaut : <strong>utbw2025</strong></span><span class="lang-de">Standardpasswort: <strong>utbw2025</strong></span></div>
+      </div>
+    </div>
+    <!-- Dashboard -->
+    <div id="admin-dash" style="display:none">
+      <div style="padding:20px 32px;border-bottom:1px solid #f1f5f9">
+        <div class="admin-nav">
+          <button class="admin-tab active" onclick="adminTab('events',this)">📅 <span class="lang-fr">Événements</span><span class="lang-de">Events</span></button>
+          <button class="admin-tab" onclick="adminTab('gallery',this)">📸 <span class="lang-fr">Galerie</span><span class="lang-de">Galerie</span></button>
+          <button class="admin-tab" onclick="adminTab('annonces',this)">📢 <span class="lang-fr">Annonces</span><span class="lang-de">Ankündigungen</span></button>
+          <button class="admin-tab" onclick="adminTab('membres',this)">👥 <span class="lang-fr">Membres</span><span class="lang-de">Mitglieder</span></button>
+        </div>
+      </div>
+      <div class="admin-content">
+        <!-- Events tab -->
+        <div class="admin-section active" id="atab-events">
+          <h3 style="font-size:1.1rem;font-weight:700;color:var(--blue-ink);margin-bottom:16px"><span class="lang-fr">Gérer les événements</span><span class="lang-de">Veranstaltungen verwalten</span></h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+            <div><label class="flabel lang-fr">Titre de l'événement</label><label class="flabel lang-de">Veranstaltungstitel</label><input id="ev-title" class="finput" placeholder="Titre…"/></div>
+            <div><label class="flabel">Date</label><input id="ev-date" type="date" class="finput"/></div>
+          </div>
+          <div style="margin-bottom:12px"><label class="flabel lang-fr">Description</label><label class="flabel lang-de">Beschreibung</label><textarea id="ev-desc" class="finput" rows="2" style="resize:none" placeholder="…"></textarea></div>
+          <div style="margin-bottom:12px"><label class="flabel">Emoji</label><input id="ev-emoji" class="finput" placeholder="🎉" style="width:80px"/></div>
+          <button onclick="addEvent()" class="admin-save"><span class="lang-fr">Ajouter l'événement</span><span class="lang-de">Veranstaltung hinzufügen</span></button>
+          <div id="ev-list" style="margin-top:20px;max-height:200px;overflow-y:auto"></div>
+        </div>
+        <!-- Gallery tab -->
+        <div class="admin-section" id="atab-gallery">
+          <h3 style="font-size:1.1rem;font-weight:700;color:var(--blue-ink);margin-bottom:16px"><span class="lang-fr">Ajouter une photo</span><span class="lang-de">Foto hinzufügen</span></h3>
+          <div style="margin-bottom:12px"><label class="flabel lang-fr">URL de l'image (hébergez gratuitement sur imgur.com)</label><label class="flabel lang-de">Bild-URL (kostenlos hosten auf imgur.com)</label><input id="gal-url" class="finput" placeholder="https://i.imgur.com/…"/></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+            <div><label class="flabel lang-fr">Légende</label><label class="flabel lang-de">Bildunterschrift</label><input id="gal-cap" class="finput" placeholder="…"/></div>
+            <div><label class="flabel">Catégorie</label>
+              <select id="gal-cat" class="finput">
+                <option value="culture">Culture</option>
+                <option value="football">Football</option>
+                <option value="events"><span class="lang-fr">Événements</span><span class="lang-de">Veranstaltungen</span></option>
+              </select>
+            </div>
+          </div>
+          <button onclick="addPhoto()" class="admin-save"><span class="lang-fr">Ajouter la photo</span><span class="lang-de">Foto hinzufügen</span></button>
+          <div style="margin-top:16px;padding:12px;background:#f0fdf4;border-radius:10px;font-size:.8rem;color:var(--togo-green)">
+            💡 <span class="lang-fr"><strong>Astuce gratuite :</strong> Hébergez vos images sur <a href="https://imgur.com" target="_blank" style="color:var(--blue-accent)">imgur.com</a>, copiez le lien direct et collez-le ici.</span>
+            <span class="lang-de"><strong>Kostenloser Tipp:</strong> Laden Sie Bilder auf <a href="https://imgur.com" target="_blank" style="color:var(--blue-accent)">imgur.com</a> hoch und fügen Sie den direkten Link hier ein.</span>
+          </div>
+        </div>
+        <!-- Annonces tab -->
+        <div class="admin-section" id="atab-annonces">
+          <h3 style="font-size:1.1rem;font-weight:700;color:var(--blue-ink);margin-bottom:16px"><span class="lang-fr">Modifier le bandeau d'annonces</span><span class="lang-de">Ankündigungsband bearbeiten</span></h3>
+          <textarea id="ann-text" class="finput" rows="4" style="resize:none" placeholder="Texte de l'annonce…"></textarea>
+          <button onclick="saveAnnonce()" class="admin-save" style="margin-top:12px"><span class="lang-fr">Mettre à jour</span><span class="lang-de">Aktualisieren</span></button>
+          <div id="ann-ok" style="display:none;color:var(--togo-green);font-size:.85rem;margin-top:8px">✓ <span class="lang-fr">Mis à jour dans cette session</span><span class="lang-de">In dieser Sitzung aktualisiert</span></div>
+        </div>
+        <!-- Membres tab -->
+        <div class="admin-section" id="atab-membres">
+          <h3 style="font-size:1.1rem;font-weight:700;color:var(--blue-ink);margin-bottom:8px"><span class="lang-fr">Demandes d'adhésion reçues</span><span class="lang-de">Eingegangene Mitgliedsanträge</span></h3>
+          <p style="font-size:.85rem;color:var(--muted);margin-bottom:16px">
+            <span class="lang-fr">Les demandes sont envoyées par email à <strong>kontakt.utbw-ev@hotmail.com</strong>. Consultez votre boite email pour les traiter.</span>
+            <span class="lang-de">Anträge werden per E-Mail an <strong>kontakt.utbw-ev@hotmail.com</strong> gesendet. Überprüfen Sie Ihre E-Mail, um sie zu bearbeiten.</span>
+          </p>
+          <a href="mailto:kontakt.utbw-ev@hotmail.com" class="btn-blue" style="font-size:.85rem;padding:10px 20px">📧 <span class="lang-fr">Ouvrir l'email</span><span class="lang-de">E-Mail öffnen</span></a>
+          <div style="margin-top:16px;padding:12px;background:#eff6ff;border-radius:10px;font-size:.8rem;color:var(--blue-accent)">
+            💡 <span class="lang-fr"><strong>Conseil :</strong> Pour une gestion avancée des membres, utilisez gratuitement <a href="https://airtable.com" target="_blank" style="color:var(--blue-ink)">Airtable.com</a> (plan gratuit).</span>
+            <span class="lang-de"><strong>Tipp:</strong> Für erweiterte Mitgliederverwaltung nutzen Sie kostenlos <a href="https://airtable.com" target="_blank" style="color:var(--blue-ink)">Airtable.com</a>.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ JS ═══════════════════ -->
+<script>
+// ── Language
+let currentLang = localStorage.getItem('utbw-lang') || 'fr';
+function toggleLang() {
+  currentLang = currentLang === 'fr' ? 'de' : 'fr';
+  applyLang();
+}
+function applyLang() {
+  document.documentElement.setAttribute('data-lang', currentLang);
+  localStorage.setItem('utbw-lang', currentLang);
+  document.getElementById('opt-fr').classList.toggle('active', currentLang === 'fr');
+  document.getElementById('opt-de').classList.toggle('active', currentLang === 'de');
+  // update nav links text
+  document.querySelectorAll('.nav-a[data-' + currentLang + ']').forEach(a => {
+    a.textContent = a.getAttribute('data-' + currentLang);
+  });
+}
+applyLang();
+
+// ── Navbar scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  document.getElementById('top').classList.toggle('on', window.scrollY > 400);
+});
+
+// ── Mobile menu
+function toggleMob() { document.getElementById('mob').classList.toggle('open'); }
+function closeMob() { document.getElementById('mob').classList.remove('open'); }
+
+// ── Fade in
+const fiEls = document.querySelectorAll('.fi');
+const fiObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) { setTimeout(() => e.target.classList.add('vis'), i * 70); fiObs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+fiEls.forEach(el => fiObs.observe(el));
+// Immediate for hero
+document.querySelectorAll('#accueil .fi').forEach(el => setTimeout(() => el.classList.add('vis'), 200));
+
+// ── Gallery filter
+function galFilter(cat, btn) {
+  document.querySelectorAll('.gf-btn').forEach(b => {
+    b.style.background = 'none'; b.style.color = 'var(--muted)'; b.style.borderColor = '#e5e7eb';
+  });
+  btn.style.background = 'var(--blue-ink)'; btn.style.color = '#fff'; btn.style.borderColor = 'var(--blue-ink)';
+  document.querySelectorAll('.gal-item').forEach(item => {
+    item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+// ── Lightbox
+function openLb(emoji, title) {
+  document.getElementById('lb-content').textContent = emoji;
+  document.getElementById('lb-title').textContent = title;
+  document.getElementById('lb').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeLb() { document.getElementById('lb').classList.remove('on'); document.body.style.overflow = ''; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLb(); closeAdmin(); } });
+
+// ── Accordion
+function toggleAcc(btn) {
+  const body = btn.nextElementSibling;
+  const open = btn.classList.contains('open');
+  // close all
+  document.querySelectorAll('.acc-btn').forEach(b => { b.classList.remove('open'); b.nextElementSibling.classList.remove('open'); });
+  if (!open) { btn.classList.add('open'); body.classList.add('open'); }
+}
+
+// ── Events data
+let events = [
+  { date: '2025-04-27', emoji: '🇹🇬', title_fr: 'Fête Nationale du Togo', title_de: 'Togoischer Nationalfeiertag', desc_fr: 'Ravensburg · Heure à confirmer', desc_de: 'Ravensburg · Uhrzeit wird bestätigt' },
+  { date: '2025-06-28', emoji: '📅', title_fr: 'Réunion mensuelle de juin', title_de: 'Monatstreffen Juni', desc_fr: 'Dernier dimanche du mois', desc_de: 'Letzter Sonntag des Monats' },
+  { date: '2025-07-12', emoji: '⚽', title_fr: 'Tournoi de football UTBW', title_de: 'UTBW Fußballturnier', desc_fr: 'Ravensburg · Date à confirmer', desc_de: 'Ravensburg · Datum wird bestätigt' },
+];
+
+function renderEvents() {
+  const container = document.getElementById('events-list');
+  container.innerHTML = events.map((ev, i) => {
+    const d = new Date(ev.date);
+    const day = d.getDate();
+    const month = d.toLocaleString(currentLang === 'fr' ? 'fr-FR' : 'de-DE', { month: 'short' });
+    return `<div class="event-item">
+      <div class="event-date"><div class="event-day">${day}</div><div class="event-month">${month}</div></div>
+      <div>
+        <div style="font-weight:600;color:var(--blue-ink);font-size:.95rem">${ev.emoji} <span class="lang-fr">${ev.title_fr}</span><span class="lang-de">${ev.title_de}</span></div>
+        <div style="font-size:.82rem;color:var(--muted);margin-top:3px"><span class="lang-fr">${ev.desc_fr}</span><span class="lang-de">${ev.desc_de}</span></div>
+      </div>
+    </div>`;
+  }).join('');
+  applyLang();
+}
+renderEvents();
+
+// ── Forms
+function submitAdh(e) {
+  e.preventDefault();
+  const f = document.getElementById('adh-form');
+  const inputs = f.querySelectorAll('[required]');
+  let ok = true;
+  inputs.forEach(i => { if ((i.type !== 'checkbox' && !i.value) || (i.type === 'checkbox' && !i.checked)) ok = false; });
+  if (!ok) { alert(currentLang === 'fr' ? 'Veuillez remplir tous les champs.' : 'Bitte alle Felder ausfüllen.'); return; }
+  const fn = f.querySelectorAll('input[type="text"]')[0].value;
+  const ln = f.querySelectorAll('input[type="text"]')[1].value;
+  const em = f.querySelector('input[type="email"]').value;
+  f.style.display = 'none';
+  document.getElementById('adh-ok').style.display = 'block';
+  window.location.href = `mailto:kontakt.utbw-ev@hotmail.com?subject=Demande%20adh%C3%A9sion%20UTBW&body=Nom%3A%20${encodeURIComponent(fn+' '+ln)}%0AEmail%3A%20${encodeURIComponent(em)}`;
+}
+
+function submitCnt(e) {
+  e.preventDefault();
+  const f = document.getElementById('cnt-form');
+  const inputs = f.querySelectorAll('[required]');
+  let ok = true;
+  inputs.forEach(i => { if ((i.type !== 'checkbox' && !i.value) || (i.type === 'checkbox' && !i.checked)) ok = false; });
+  if (!ok) { alert(currentLang === 'fr' ? 'Veuillez remplir tous les champs.' : 'Bitte alle Felder ausfüllen.'); return; }
+  const name = f.querySelector('input[type="text"]').value;
+  const msg = f.querySelector('textarea').value;
+  f.style.display = 'none';
+  document.getElementById('cnt-ok').style.display = 'block';
+  window.location.href = `mailto:kontakt.utbw-ev@hotmail.com?subject=Contact%20UTBW&body=De%3A%20${encodeURIComponent(name)}%0A%0A${encodeURIComponent(msg)}`;
+}
+
+// ── Admin
+const ADMIN_PW = 'utbw2025';
+function openAdmin() { document.getElementById('admin-panel').classList.add('on'); document.body.style.overflow = 'hidden'; }
+function closeAdmin() { document.getElementById('admin-panel').classList.remove('on'); document.body.style.overflow = ''; }
+function checkPw() {
+  const pw = document.getElementById('admin-pw').value;
+  if (pw === ADMIN_PW) {
+    document.getElementById('admin-login').style.display = 'none';
+    document.getElementById('admin-dash').style.display = 'block';
+    document.getElementById('pw-err').style.display = 'none';
+  } else {
+    document.getElementById('pw-err').style.display = 'block';
+  }
+}
+function adminTab(name, btn) {
+  document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('atab-' + name).classList.add('active');
+}
+function addEvent() {
+  const title = document.getElementById('ev-title').value;
+  const date = document.getElementById('ev-date').value;
+  const desc = document.getElementById('ev-desc').value;
+  const emoji = document.getElementById('ev-emoji').value || '📅';
+  if (!title || !date) return;
+  events.push({ date, emoji, title_fr: title, title_de: title, desc_fr: desc, desc_de: desc });
+  events.sort((a, b) => new Date(a.date) - new Date(b.date));
+  renderEvents();
+  const list = document.getElementById('ev-list');
+  list.innerHTML += `<div style="padding:8px 12px;background:#f0fdf4;border-radius:8px;font-size:.82rem;color:var(--togo-green);margin-top:6px">✓ ${emoji} ${title} (${date})</div>`;
+  document.getElementById('ev-title').value = '';
+  document.getElementById('ev-date').value = '';
+  document.getElementById('ev-desc').value = '';
+}
+function addPhoto() {
+  const url = document.getElementById('gal-url').value;
+  const cap = document.getElementById('gal-cap').value || 'Photo UTBW';
+  const cat = document.getElementById('gal-cat').value;
+  if (!url) return;
+  const grid = document.getElementById('gal-grid');
+  const item = document.createElement('div');
+  item.className = 'gal-item';
+  item.setAttribute('data-cat', cat);
+  item.onclick = () => openLb('📸', cap);
+  item.innerHTML = `<img src="${url}" alt="${cap}" onerror="this.style.display='none'"/><div class="gal-cap">${cap}</div>`;
+  grid.appendChild(item);
+  document.getElementById('gal-url').value = '';
+  document.getElementById('gal-cap').value = '';
+}
+function saveAnnonce() {
+  const text = document.getElementById('ann-text').value;
+  if (text) {
+    document.querySelector('.ticker-inner').textContent = '🇹🇬 ' + text;
+    document.getElementById('ann-ok').style.display = 'block';
+  }
+}
+
+// ── Active nav
+const navSections = ['accueil','apropos','bureau','activites','football','galerie','evenements','adhesion','contact'];
+window.addEventListener('scroll', () => {
+  let current = '';
+  navSections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 140) current = id;
+  });
+  document.querySelectorAll('.nav-a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+</body>
+</html>
